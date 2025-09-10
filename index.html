@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKEMApp - L'application des étudiants SKEMA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #1d1d1f;
+            --accent: #0071e3;
+            --light: #f5f5f7;
+            --gray: #86868b;
+            --text-dark: #1d1d1f;
+            --text-light: #f5f5f7;
+            --transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        header.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .cta-button:hover {
+            background-color: #0077ED;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 113, 227, 0.3);
+        }
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://scontent-cdg4-1.xx.fbcdn.net/v/t39.30808-6/546479086_122105176749000828_2673008109118702674_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_aid=0&_nc_ohc=qdXmJ9H56IQQ7kNvwEBzGK7&_nc_oc=AdmI12xtGlhntmmKiT7H7dSqSp6H7cHve8bjZpM1dlI0LN0lgqICpOjSK5IPesb62Fo&_nc_zt=23&_nc_ht=scontent-cdg4-1.xx&_nc_gid=pjInhoh2a8rGF06MVZbzNQ&oh=00_AfYYnm4fyJ73Fm8cCtsUcdvaUcFfgG2jf8XN5M5k8UhC5Q&oe=68C76ADB');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .hero-bg.fade {
+            opacity: 0.3;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            max-width: 800px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .hero p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+        .app-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .app-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .app-button i {
+            font-size: 1.5rem;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .scroll-indicator i {
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        /* Sections générales */
+        section {
+            padding: 8rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .section-header p {
+            font-size: 1.5rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        /* Section Développement Personnel */
+        .personal-dev {
+            background-color: white;
+        }
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .feature-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .feature-text p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        .feature-list {
+            list-style: none;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .feature-list i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+        .feature-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .phone-mockup {
+            width: 300px;
+            height: auto;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transform: perspective(1000px) rotateY(-15deg);
+            transition: var(--transition);
+        }
+        .phone-mockup:hover {
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+        /* Section Ikigai */
+        .ikigai {
+            background: linear-gradient(135deg, #1d1d1f 0%, #000000 100%);
+            color: var(--text-light);
+        }
+        .ikigai .section-header p {
+            color: #a1a1a6;
+        }
+        .ikigai-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .ikigai-visual {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        .ikigai-circle {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            text-align: center;
+            padding: 1rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .ikigai-circle.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .circle-1 {
+            width: 180px;
+            height: 180px;
+            background-color: #0071e3;
+            top: 0;
+            left: 0;
+        }
+        .circle-2 {
+            width: 180px;
+            height: 180px;
+            background-color: #ff2d55;
+            top: 0;
+            right: 0;
+        }
+        .circle-3 {
+            width: 180px;
+            height: 180px;
+            background-color: #34c759;
+            bottom: 0;
+            left: 0;
+        }
+        .circle-4 {
+            width: 180px;
+            height: 180px;
+            background-color: #ff9500;
+            bottom: 0;
+            right: 0;
+        }
+        .ikigai-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .ikigai-center.visible {
+            opacity: 1;
+        }
+        /* Section Soutien Étudiant */
+        .student-support {
+            background-color: white;
+        }
+        .booking-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(15deg);
+            transition: var(--transition);
+        }
+        .booking-card:hover {
+            transform: perspective(1000px) rotateY(5deg);
+        }
+        .card-header {
+            padding: 1.5rem;
+            background-color: var(--accent);
+            color: white;
+            text-align: center;
+        }
+        .card-body {
+            padding: 2rem;
+        }
+        .booking-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .booking-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .chat-bubble {
+            background-color: var(--light);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            max-width: 80%;
+        }
+        .chat-bubble:last-child {
+            margin-bottom: 0;
+            margin-left: auto;
+            background-color: var(--accent);
+            color: white;
+        }
+        /* Section Skemaps */
+        .skemaps {
+            background: linear-gradient(135deg, #f5f5f7 0%, #e6e6eb 100%);
+        }
+        .map-container {
+            position: relative;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        .map-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 2s ease;
+        }
+        .map-path.animated {
+            stroke-dashoffset: 0;
+        }
+        /* Section Témoignages */
+        .testimonials {
+            background-color: white;
+        }
+        .testimonial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--gray);
+        }
+        .author-details {
+            flex: 1;
+        }
+        .author-name {
+            font-weight: 600;
+        }
+        .author-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .rating {
+            color: #ff9500;
+        }
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--text-light);
+            padding: 5rem 0 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .footer-logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        .footer-description {
+            color: #a1a1a6;
+            margin-bottom: 1.5rem;
+        }
+        .footer-heading {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-links a {
+            color: #a1a1a6;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-links a:hover {
+            color: var(--text-light);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #424245;
+            color: #86868b;
+        }
+        /* Responsive */
+        @media (max-width: 968px) {
+            .feature-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .section-header p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                SKEMApp
+            </a>
+            <nav class="nav-links">
+                <a href="#features">Fonctionnalités</a>
+                <a href="#ikigai">Ikigai</a>
+                <a href="#testimonials">Témoignages</a>
+                <a href="#download">Télécharger</a>
+            </nav>
+            <button class="cta-button">Télécharger</button>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiMwMDcxRTMiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PHBhdGggZD0iTTYwIDMwQzc0LjM1OSAzMCA4Ni40MDkgMzUuODg1IDk0LjY0OCA0NUw2MCA4MFYzMFoiIGZpbGw9IiMwMDcxRTMiLz48cGF0aCBkPSJNNjAgODBWMzBDNDUuNjQxIDMwIDMzLjU5MSAzNS44ODUgMjUuMzUyIDQ1TDYwIDgwWiIgZmlsbD0iIzAwNzFFMyIgZmlsbC1vcGFjaXR5PSIwLjYiLz48cGF0aCBkPSJNNjAgODBWOThDNDUuNjQxIDk4IDMzLjU5MSA5Mi4xMTUgMjUuMzUyIDgzTDYwIDgwWiIgZmlsbD0iIzAwNzFFMyIgZmlsbC1vcGFjaXR5PSIwLjQiLz48cGF0aCBkPSJNNjAgODBWOThDNzQuMzU5IDk4IDg2LjQwOSA5Mi4xMTUgOTQuNjQ4IDgzTDYwIDgwWiIgZmlsbD0iIzAwNzFFMyIgZmlsbC1vcGFjaXR5PSIwLjgiLz48L3N2Zz4=" alt="Skéma App Logo" class="hero-logo">
+            <h1>Ton campus, ton développement, ton Ikigai.</h1>
+            <p>L'application essentielle pour les étudiants SKEMA, conçue pour transformer ton expérience universitaire.</p>
+            <div class="hero-buttons">
+                <a href="https://v0.app/chat/remix-of-student-app-KpWmlTNN1RC" class="app-button">
+                    Découvrir l'app
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <p>Découvrir</p>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    <!-- Développement Personnel -->
+    <section id="features" class="personal-dev">
+        <div class="container">
+            <div class="section-header">
+                <h2>Développement personnel</h2>
+                <p>Améliore-toi chaque jour avec des défis adaptés à tes objectifs</p>
+            </div>
+            <div class="feature-content">
+                <div class="feature-text">
+                    <h3>Apprends et évolue à ton rythme</h3>
+                    <p>Notre plateforme d'apprentissage personnalisée s'adapte à tes forces et faiblesses pour te proposer un parcours sur-mesure.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-language"></i> Apprentissage des langues avec intelligence artificielle</li>
+                        <li><i class="fas fa-brain"></i> Tests de personnalité et recommandations personnalisées</li>
+                        <li><i class="fas fa-trophy"></i> Défis quotidiens pour progresser constamment</li>
+                    </ul>
+                </div>
+                <div class="feature-image">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDMwMCA2MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSI2MDAiIHJ4PSI0MCIgZmlsbD0iI0ZGRiIvPjxwYXRoIGQ9Ik03NSAxMjBIMjI1IiBzdHJva2U9IiNDQ0MiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjgwIiByPSIxMCIgZmlsbD0iIzAwNzFFMyIvPjxyZWN0IHg9Ijc1IiB5PSIyMDAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiIHJ4PSIxMCIgZmlsbD0iIzAwNzFFMyIgZmlsbC1vcGFjaXR5PSIwLjEiLz48cmVjdCB4PSI3NSIgeT0iMjUwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMwMDcxRTMiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PHJlY3QgeD0iNzUiIHk9IjMwMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0MCIgcng9IjEwIiBmaWxsPSIjMDA3MUUzIiBmaWxsLW9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjQ1MCIgcj0iNjAiIGZpbGw9IiMwMDcxRTMiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PHBhdGggZD0iTTEzNSA0MzVMMTY1IDQ1MEwxMzUgNDY1VjQzNVoiIGZpbGw9IiMwMDcxRTMiLz48L3N2Zz4=" alt="App Mockup" class="phone-mockup">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Ikigai Interactif -->
+    <section id="ikigai" class="ikigai">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ikigai Interactif</h2>
+                <p>Découvre ta raison d'être et trouve ta voie</p>
+            </div>
+            <div class="ikigai-container">
+                <div class="ikigai-visual">
+                    <div class="ikigai-circle circle-1">Ce que tu aimes</div>
+                    <div class="ikigai-circle circle-2">Ce pour quoi tu es doué</div>
+                    <div class="ikigai-circle circle-3">Ce dont le monde a besoin</div>
+                    <div class="ikigai-circle circle-4">Ce pour quoi tu peux être payé</div>
+                    <div class="ikigai-center">Ton Ikigai</div>
+                </div>
+                <p>Notre outil interactif t'aide à identifier ton purpose en croisant tes passions, compétences, valeurs et aspirations professionnelles.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Soutien Étudiant -->
+    <section class="student-support">
+        <div class="container">
+            <div class="section-header">
+                <h2>Soutien étudiant</h2>
+                <p>Une communauté solidaire pour t'accompagner dans ton parcours</p>
+            </div>
+            <div class="feature-content">
+                <div class="feature-image">
+                    <div class="booking-card">
+                        <div class="card-header">
+                            <h3>Cours particuliers</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="booking-detail">
+                                <span>Mathématiques avancées</span>
+                                <span class="booking-price">11€/h</span>
+                            </div>
+                            <div class="chat-bubble">
+                                Bonjour, je suis disponible jeudi à 16h pour une session de 2h.
+                            </div>
+                            <div class="chat-bubble">
+                                Parfait, je réserve !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-text">
+                    <h3>Réseau d'entraide SKEMA</h3>
+                    <p>Connecte-toi avec des tuteurs, des mentors et des pairs pour progresser ensemble dans ton parcours académique.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-euro-sign"></i> Cours particuliers à prix étudiant</li>
+                        <li><i class="fas fa-comments"></i> Messagerie instantanée sécurisée</li>
+                        <li><i class="fas fa-star"></i> Système d'évaluation et de recommandations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Témoignages -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ils parlent de nous</h2>
+                <p>Découvre les expériences de la communauté SKEMA</p>
+            </div>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Grâce à Skéma App, j'ai trouvé mon ikigai et j'ai pu m'orienter vers une spécialisation qui me correspond parfaitement."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-details">
+                            <div class="author-name">Marie L.</div>
+                            <div class="author-role">MBA 2023</div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Les Skemaps m'ont sauvé la vie lors de mes premiers jours sur le campus de Lille. Je ne me perds plus jamais !"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-details">
+                            <div class="author-name">Thomas D.</div>
+                            <div class="author-role">BBA 2023</div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Le système de réservation de cours est génial. J'ai pu améliorer mes notes en statistiques grâce à un autre étudiant."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-details">
+                            <div class="author-name">Sophie M.</div>
+                            <div class="author-role">MSc 2023</div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        Skéma App
+                    </div>
+                    <p class="footer-description">L'application essentielle pour les étudiants SKEMA, conçue pour transformer ton expérience universitaire.</p>
+                    <div class="app-download">
+                        <a href="https://v0.app/chat/remix-of-student-app-KpWmlTNN1RC" class="app-button">
+                            Découvrir l'app
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links-column">
+                    <h4 class="footer-heading">Application</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Fonctionnalités</a></li>
+                        <li><a href="#">Ikigai</a></li>
+                        <li><a href="#">Skemaps</a></li>
+                        <li><a href="#">Communauté</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-column">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Centre d'aide</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-column">
+                    <h4 class="footer-heading">Communauté</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Événements</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Forum</a></li>
+                        <li><a href="#">Devenir ambassadeur</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Skéma App. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // GSAP animations
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                const heroBg = document.getElementById('heroBg');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                // Fade hero background on scroll
+                const scrollPosition = window.scrollY;
+                const opacity = 1 - (scrollPosition / 500);
+                if (opacity > 0.2) {
+                    heroBg.style.opacity = opacity;
+                }
+            });
+
+            // Section animations
+            gsap.utils.toArray('section').forEach(section => {
+                gsap.to(section, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 80%',
+                        toggleActions: 'play none none reverse'
+                    }
+                });
+            });
+
+            // Ikigai circles animation
+            const ikigaiCircles = document.querySelectorAll('.ikigai-circle');
+            const ikigaiCenter = document.querySelector('.ikigai-center');
+
+            gsap.to(ikigaiCircles, {
+                opacity: 1,
+                scale: 1,
+                stagger: 0.2,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.ikigai-visual',
+                    start: 'top 70%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            gsap.to(ikigaiCenter, {
+                opacity: 1,
+                delay: 1,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.ikigai-visual',
+                    start: 'top 70%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            // Phone mockup animation
+            gsap.to('.phone-mockup', {
+                rotationY: -5,
+                duration: 2,
+                scrollTrigger: {
+                    trigger: '.feature-image',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
